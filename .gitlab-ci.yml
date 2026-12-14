@@ -12,7 +12,7 @@ variables:
   RUST_BACKTRACE: "1"
 
 default:
-  image: rust:1.85-bookworm
+  image: rust:bookworm
   cache:
     key: "${CI_COMMIT_REF_SLUG}-cargo"
     paths:
