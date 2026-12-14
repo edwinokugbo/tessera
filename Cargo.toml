@@ -5,6 +5,24 @@ edition = "2021"
 rust-version = "1.80"
 description = "The AI-first embedded database that compiles your schema into a live web application."
 license-file = "LICENSE"
+repository = "https://github.com/edwinokugbo/tessera"
+homepage = "https://edwinokugbo.github.io/tessera/"
+documentation = "https://docs.rs/tessera-db"
+readme = "README.md"
+keywords = ["database", "embedded", "ai", "datafusion", "redb"]
+categories = ["database-implementations", "web-programming"]
+exclude = [
+  "site/",
+  "marketing/",
+  "screenshots/",
+  "data/",
+  "deploy/",
+  ".github/",
+  ".gitlab-ci.yml",
+  "admissions.sql",
+  "schema.sql",
+  "tessera-*.md",
+]
 
 [lib]
 name = "tessera_db"
