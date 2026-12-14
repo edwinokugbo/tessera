@@ -1,0 +1,63 @@
+Tessera Source-Available License v1.0
+
+Copyright (c) 2026 Tessera Project / Author. All rights reserved.
+
+===============================================================================
+Licensed Work:   Tessera (tessera-db)
+Summary:         Source code is visible and free for personal, educational,
+                 non-profit, and non-competing development/evaluation use.
+                 Commercial/Enterprise production use, hosted/managed services
+                 (Tessera Cloud competitors), and ANY use by Competing Entities
+                 are strictly prohibited without a separate Commercial License.
+===============================================================================
+
+1. Grant of Non-Commercial & Non-Competing Evaluation License
+Subject strictly to Sections 2 and 3, Licensor grants You (provided You are NOT
+a Competing Entity) a worldwide, royalty-free, non-exclusive, non-transferable,
+revocable license to view, download, compile, modify, and run the Licensed Work
+solely for:
+  (a) Personal, hobbyist, or non-commercial projects;
+  (b) Academic, educational, or non-profit research; and
+  (c) Non-production local development, testing, and evaluation.
+
+2. Strict Prohibitions (Commercial, Tessera Cloud Protection & Competitors)
+Unless You hold a separate, executed Commercial or Enterprise License Agreement
+signed by Licensor, You may NOT, directly or indirectly:
+  (a) Commercial & Enterprise Production Use: Use, deploy, or operate the
+      Licensed Work (or any derivative work) in any commercial or enterprise
+      production environment, or for any revenue-generating or internal
+      for-profit business operations.
+  (b) Hosted / Managed Service Restriction (Tessera Cloud Protection): Offer,
+      sell, host, bundle, or make the Licensed Work (or any derivative work or
+      substantial portion thereof) available to third parties as a managed
+      database, DBaaS, SaaS, cloud hosting, or hosted AI-application platform.
+  (c) Competitor Exclusion: If You are a Competing Entity—meaning any company,
+      startup, organization, or individual developing, marketing, or offering a
+      database engine, BaaS/DBaaS, or AI-generated application/database platform
+      that competes with Tessera or Tessera Cloud—You are NOT granted any
+      license under Section 1, including for evaluation, benchmarking,
+      benchmark publication, modification, or derivative creation.
+  (d) Circumvention: Remove, obscure, or bypass any license notice, trademark,
+      or technical restriction in the Licensed Work.
+
+3. Trademarks & Brand Identity ("Tessera" & "Tessera Cloud")
+This License grants ZERO rights to use the names "Tessera", "Tessera Cloud",
+"The Living Database", the Tessera logo, or the Tessera Ratel mascots. All
+brand, logo, and mascot rights are governed exclusively by TRADEMARK.md.
+
+4. No Automatic Relicensing
+No version of the Licensed Work converts to an OSI-approved open-source
+license automatically. Any commercial, enterprise, or hosted-service rights
+require a written Commercial License from Licensor.
+
+5. Disclaimer of Warranty & Limitation of Liability
+THE LICENSED WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE LICENSED WORK OR THE USE OR OTHER DEALINGS IN
+THE LICENSED WORK.
+
+NOTE: Before publishing final commercial pricing or executing enterprise
+agreements, have qualified legal counsel review these license terms for your
+jurisdiction.

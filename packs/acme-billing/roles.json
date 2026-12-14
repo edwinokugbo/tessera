@@ -1,0 +1,18 @@
+[
+  {
+    "id": "finance_manager",
+    "name": "Finance Manager",
+    "allowed_tables": ["vendors", "invoices"],
+    "can_write": true,
+    "can_compile_dblets": true,
+    "can_use_mcp": true
+  },
+  {
+    "id": "sales_rep",
+    "name": "Sales Representative",
+    "allowed_tables": ["vendors", "invoices"],
+    "can_write": true,
+    "can_compile_dblets": true,
+    "can_use_mcp": false
+  }
+]

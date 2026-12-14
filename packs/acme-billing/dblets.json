@@ -1,0 +1,14 @@
+[
+  {
+    "id": "dblet_open_invoices",
+    "slug": "open-invoices",
+    "role_id": "finance_manager",
+    "prompt_text": "Show all unpaid invoices with vendor names",
+    "bound_sql": "SELECT i.id, v.name AS vendor_name, i.amount, i.status, i.due_date FROM invoices i LEFT JOIN vendors v ON v.id = i.vendor_id WHERE i.status != 'paid' ORDER BY i.amount DESC",
+    "html_template": "<article class=\"tsr-card\"><h2>Open Invoices</h2>{% if rows %}<table><thead><tr><th>ID</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Due</th></tr></thead><tbody>{% for row in rows %}<tr><td>{{ row.id }}</td><td>{{ row.vendor_name }}</td><td>{{ row.amount }}</td><td><span class=\"tsr-badge\" data-status=\"{{ row.status }}\">{{ row.status }}</span></td><td>{{ row.due_date }}</td></tr>{% endfor %}</tbody></table>{% else %}<p class=\"tsr-empty\">No open invoices found.</p>{% endif %}</article>",
+    "output_format": "html",
+    "is_pinned": true,
+    "hit_count": 0,
+    "schema_version": 1
+  }
+]

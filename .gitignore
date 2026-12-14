@@ -1,0 +1,12 @@
+/target
+/dist
+*.exe
+*.tsr
+*.tsr.tmp
+*.tsr.bak
+*.log
+.env
+data/*.sql
+data/hms/
+.DS_Store
+Thumbs.db

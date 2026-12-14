@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Tessera Logo">
+  <defs>
+    <linearGradient id="tsr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b0f17"/>
+    </linearGradient>
+    <linearGradient id="tsr-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="tsr-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#tsr-bg)" stroke="#1e293b" stroke-width="3"/>
+  <!-- Plane B: Adaptive Mosaic Top Tiles -->
+  <rect x="24" y="24" width="36" height="20" rx="5" fill="url(#tsr-amber)"/>
+  <rect x="68" y="24" width="36" height="20" rx="5" fill="url(#tsr-amber)" opacity="0.88"/>
+  <!-- Plane A: Rigid Isometric / Core Stem -->
+  <rect x="52" y="52" width="24" height="52" rx="6" fill="url(#tsr-emerald)"/>
+  <rect x="24" y="52" width="20" height="20" rx="5" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <rect x="84" y="52" width="20" height="20" rx="5" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <rect x="24" y="84" width="20" height="20" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="2" opacity="0.75"/>
+  <rect x="84" y="84" width="20" height="20" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="2" opacity="0.75"/>
+</svg>

@@ -1,0 +1,84 @@
+# Tessera CI & Cross-Platform Release (GitLab CI)
+# Mirrors `.github/workflows/ci.yml` for GitLab workflows (Linux Static-Fire + static musl builds).
+
+stages:
+  - verify
+  - static-fire
+  - build
+
+variables:
+  CARGO_HOME: "$CI_PROJECT_DIR/.cargo"
+  CARGO_TERM_COLOR: "always"
+  RUST_BACKTRACE: "1"
+
+default:
+  image: rust:1.85-bookworm
+  cache:
+    key: "${CI_COMMIT_REF_SLUG}-cargo"
+    paths:
+      - .cargo/bin/
+      - .cargo/registry/index/
+      - .cargo/registry/cache/
+      - .cargo/git/db/
+      - target/
+
+# -----------------------------------------------------------------------------
+# 1. Format, Strict Clippy & Full Unit + Security Red-Team + E2E Test Suite
+# -----------------------------------------------------------------------------
+fmt-clippy-test:
+  stage: verify
+  before_script:
+    - rustup component add rustfmt clippy
+  script:
+    - cargo fmt --all -- --check
+    - cargo clippy --all-targets -- -D warnings
+    - cargo test --verbose
+
+# -----------------------------------------------------------------------------
+# 2. Linux Static-Fire Release Gates (1,000+ SIGKILL Crash Fuzz & <5ms Latency)
+# -----------------------------------------------------------------------------
+static-fire-release:
+  stage: static-fire
+  needs: [fmt-clippy-test]
+  script:
+    - cargo test --release --test acid_fuzz -- --nocapture
+    - cargo test --release --test latency_gate -- --nocapture
+
+# -----------------------------------------------------------------------------
+# 3. Static Linux musl Binary Builds (x86_64 & aarch64) via Zig + cargo-zigbuild
+# -----------------------------------------------------------------------------
+.build-musl-template:
+  stage: build
+  needs: [static-fire-release]
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends curl xz-utils file
+    - curl -fsSL https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz | tar -xJ -C /usr/local
+    - export PATH="/usr/local/zig-linux-x86_64-0.13.0:$PATH"
+    - rustup target add "$RUST_TARGET"
+    - command -v cargo-zigbuild || cargo install --locked cargo-zigbuild
+  script:
+    - export PATH="/usr/local/zig-linux-x86_64-0.13.0:$PATH"
+    - cargo zigbuild --release --target "$RUST_TARGET"
+    - |
+      if [ "$RUST_TARGET" = "x86_64-unknown-linux-musl" ]; then
+        file "target/${RUST_TARGET}/release/tessera"
+        ldd "target/${RUST_TARGET}/release/tessera" || true
+      fi
+    - mkdir -p dist
+    - tar -czf "dist/tessera-${RUST_TARGET}.tar.gz" -C "target/${RUST_TARGET}/release" tessera
+    - sha256sum "dist/tessera-${RUST_TARGET}.tar.gz" > "dist/tessera-${RUST_TARGET}.sha256"
+  artifacts:
+    name: "tessera-${RUST_TARGET}-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - dist/
+    expire_in: 30 days
+
+build-linux-x86_64-musl:
+  extends: .build-musl-template
+  variables:
+    RUST_TARGET: "x86_64-unknown-linux-musl"
+
+build-linux-aarch64-musl:
+  extends: .build-musl-template
+  variables:
+    RUST_TARGET: "aarch64-unknown-linux-musl"

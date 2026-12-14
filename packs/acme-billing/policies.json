@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pol_sales_invoices_select",
+    "table_name": "invoices",
+    "role_id": "sales_rep",
+    "operation": "SELECT",
+    "using_expr": "owner_id = :auth_uid",
+    "check_expr": null,
+    "description": "Sales representatives may only view their own invoices."
+  },
+  {
+    "id": "pol_sales_invoices_insert",
+    "table_name": "invoices",
+    "role_id": "sales_rep",
+    "operation": "INSERT",
+    "using_expr": "owner_id = :auth_uid",
+    "check_expr": "owner_id = :auth_uid",
+    "description": "Sales representatives may only create invoices assigned to themselves."
+  },
+  {
+    "id": "pol_sales_invoices_update",
+    "table_name": "invoices",
+    "role_id": "sales_rep",
+    "operation": "UPDATE",
+    "using_expr": "owner_id = :auth_uid",
+    "check_expr": "owner_id = :auth_uid",
+    "description": "Sales representatives may only update their own invoices."
+  },
+  {
+    "id": "pol_sales_invoices_delete",
+    "table_name": "invoices",
+    "role_id": "sales_rep",
+    "operation": "DELETE",
+    "using_expr": "owner_id = :auth_uid",
+    "check_expr": null,
+    "description": "Sales representatives may only delete their own invoices."
+  }
+]

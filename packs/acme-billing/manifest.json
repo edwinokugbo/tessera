@@ -1,0 +1,5 @@
+{
+  "name": "acme-billing",
+  "version": "0.1.0",
+  "description": "Opt-in sample billing starter pack (vendors and invoices with RLS). Contains zero default credentials."
+}

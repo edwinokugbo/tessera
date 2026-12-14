@@ -1,0 +1,39 @@
+[Unit]
+Description=Tessera — The Living Database (Single-Binary ACID Engine)
+Documentation=https://github.com/tessera-db/tessera
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tessera
+Group=tessera
+WorkingDirectory=/var/lib/tessera
+# Local-only by default (127.0.0.1). To expose --db-port remotely, supply --tls-cert and --tls-key
+# plus a strict --db-allow-ips CIDR allowlist (Rule 10).
+ExecStart=/usr/local/bin/tessera serve /var/lib/tessera/app.tsr \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --db-port 5433 \
+  --db-bind 127.0.0.1 \
+  --db-allow-ips 127.0.0.1/32,::1/128 \
+  --error-sink log
+
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+# Security Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/tessera
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

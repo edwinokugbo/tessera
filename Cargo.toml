@@ -1,0 +1,76 @@
+[package]
+name = "tessera-db"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "The AI-first embedded database that compiles your schema into a live web application."
+license-file = "LICENSE"
+
+[lib]
+name = "tessera_db"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tessera"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime & traits
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "sync", "time", "net", "io-util", "fs"] }
+async-trait = "0.1"
+futures = "0.3"
+
+# Plane A: Pure-Rust ACID Storage & Vectorized Query Engine
+redb = "2"
+datafusion = { version = "43", default-features = false, features = ["parquet", "unicode_expressions", "regex_expressions", "datetime_expressions", "string_expressions", "nested_expressions", "encoding_expressions", "crypto_expressions"] }
+
+# Serialization & deterministic data interchange
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+csv = "1"
+calamine = "0.40"
+rust_xlsxwriter = "0.79"
+
+# Auth, crypto & identifiers (pure Rust)
+argon2 = "0.5"
+rand = "0.8"
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+hex = "0.4"
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+sha2 = "0.10"
+subtle = "2"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pki-types = "1"
+
+# Time, error handling & structured logging
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# HTTP server, CLI & hypermedia templates
+axum = { version = "0.8", features = ["macros", "multipart"] }
+axum-extra = { version = "0.10", features = ["cookie"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["trace", "limit"] }
+minijinja = { version = "2", features = ["builtins"] }
+clap = { version = "4", features = ["derive"] }
+urlencoding = "2"
+
+# Pure-Rust HTML5 AST parser (Theme Contract v1 validation)
+scraper = "0.22"
+
+# Plane B: Pure-Rust HTTP client (rustls + webpki-roots for static musl / FROM scratch)
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots"] }
+
+[dev-dependencies]
+tempfile = "3"
+http-body-util = "0.1"
+hyper = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

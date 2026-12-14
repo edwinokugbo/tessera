@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tessera — The Living Database | Flexible at the surface. Hard at the core.</title>
+  <meta name="description" content="Pure-Rust AI-first embedded database (.tsr) that compiles your fixed relational schema into a <5ms web application with LogicalPlan RLS, pgwire, PostgREST API, and Realtime SSE.">
+  <meta property="og:title" content="Tessera — The Living Database">
+  <meta property="og:description" content="Flexible at the surface. Hard at the core. One Rust binary with redb ACID, Apache DataFusion, LogicalPlan RLS, pgwire, and <5ms AI-compiled UI.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/plates/01_hero_living_database.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logo.svg" alt="Tessera Logo" width="32" height="32">
+        <span>Tessera</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why">Why Tessera</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#gallery">Keynote Plates</a>
+        <a href="#quickstart">Quickstart</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn btn-sm" type="button" aria-pressed="true">Light Mode</button>
+        <a class="btn btn-primary btn-sm" href="#quickstart">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Pure-Rust Embedded Database · Source-Available</span>
+          <h1>Tessera: <span class="accent">The Living Database.</span></h1>
+          <p class="hero-sub">
+            <strong>Flexible at the surface. Hard at the core.</strong> One Rust binary and one <code>.tsr</code> file that pairs a zero-AI <code>redb</code> + DataFusion ACID core with a compile-once AI UI surface—hydrating views in under 5ms with zero LLM tokens.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#quickstart">Run Locally in 30s</a>
+            <a class="btn" href="#gallery">Inspect Keynote Plates</a>
+            <a class="btn" href="#architecture">Explore Two-Plane Engine</a>
+          </div>
+          <div class="cli-box">
+            <code>tessera init demo.tsr --pack acme-billing --demo-seed &amp;&amp; tessera serve demo.tsr --port 8090</code>
+            <button class="btn btn-sm" type="button" data-copy="tessera init demo.tsr --pack acme-billing --demo-seed &amp;&amp; tessera serve demo.tsr --port 8090">Copy</button>
+          </div>
+          <div class="metrics-strip">
+            <div class="metric"><strong>&lt; 5ms</strong><span>Cached UI hydration</span></div>
+            <div class="metric"><strong>50 KB</strong><span>Offline thin shell</span></div>
+            <div class="metric"><strong>0 Tokens</strong><span>Fast-path reads &amp; writes</span></div>
+            <div class="metric"><strong>145</strong><span>Verified tests passing</span></div>
+          </div>
+        </div>
+        <div class="plate-frame">
+          <img src="assets/plates/01_hero_living_database.jpg" alt="Tessera: The Living Database — Two-Plane Hero">
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The AI-Era Trap</span>
+          <h2>You Can't Build a Real ERP on Loose Markdown Files</h2>
+          <p>Founders want software they can reshape with prompts—without throwing away ACID transactions, foreign keys, audit trails, and row-level isolation.</p>
+        </div>
+        <div class="compare-grid">
+          <article class="card card-danger">
+            <h3>Loose AI Text / JSON Files</h3>
+            <ul class="clean-list">
+              <li><strong>Race conditions:</strong> Two agents updating inventory simultaneously silently overwrite each other.</li>
+              <li><strong>Broken math:</strong> Zero <code>FOREIGN KEY</code>, <code>UNIQUE</code>, or <code>CHECK</code> constraints to guard ledgers.</li>
+              <li><strong>No row isolation:</strong> You cannot enforce multi-tenant RBAC or column masking on a folder of Markdown.</li>
+            </ul>
+          </article>
+          <article class="card card-emerald">
+            <h3>Tessera <code>.tsr</code> ACID Core</h3>
+            <ul class="clean-list">
+              <li><strong>Serializable ACID:</strong> Single-file <code>redb</code> storage with persistent B-Tree secondary indexes and hot snapshots.</li>
+              <li><strong>Rigid schema guards:</strong> Every write passes strict <code>CHECK</code>, <code>FK</code>, <code>UNIQUE</code>, and type validation before commit.</li>
+              <li><strong>LogicalPlan security:</strong> Row-Level Security and 6-mode column masking enforced before execution—never in prompts.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="plate-frame">
+          <img src="assets/plates/02_problem_markdown_vs_acid.jpg" alt="Loose AI Text Files vs Tessera ACID Core" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section" data-tab-group>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Strict Isolation Gate</span>
+          <h2>Two Planes. Zero Cross-Contamination.</h2>
+          <p>Static compile-time separation ensures Plane A never imports AI, MCP, or skill modules—so production data reads, writes, and security never depend on an LLM.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Architecture Planes">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab-target="plane-a">Plane A · Zero-AI Core</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="plane-b">Plane B · Compile-Once Surface</button>
+        </div>
+        <div class="plane-grid">
+          <div>
+            <div class="card" data-tab-panel="plane-a">
+              <h3>Plane A — Deterministic Storage, Query &amp; Wire Core</h3>
+              <ul class="clean-list">
+                <li><strong>Storage:</strong> Embedded <code>redb</code> ACID engine, persistent B-Tree secondary indexes, incremental per-table Arrow cache, online <code>VACUUM</code>, and SHA-256 verified hot backups.</li>
+                <li><strong>Security:</strong> AST-level DataFusion <code>LogicalPlan</code> RLS, 6-mode column masking, and pure-Rust <code>XChaCha20-Poly1305</code> Secrets Vault.</li>
+                <li><strong>Protocols:</strong> <code>pgwire</code> v3 (Extended Query, TLS, SCRAM-SHA-256), PostgREST-grade <code>/api/v1/data/*</code>, Realtime SSE, reactive triggers, and UTC crons.</li>
+              </ul>
+            </div>
+            <div class="card" data-tab-panel="plane-b" hidden>
+              <h3>Plane B — Sandboxed AI UI Compiler</h3>
+              <ul class="clean-list">
+                <li><strong>Zero live-row exposure:</strong> Plane B only sees your table DDL and semantic constraints—never your customer rows.</li>
+                <li><strong>Theme Contract v1:</strong> Every compiled MiniJinja DBlet is strictly linted against whitelisted CSS tokens and classes, with zero inline scripts or XSS vectors.</li>
+                <li><strong>Compile-once caching:</strong> Prompts and voice commands compile into bound SQL + UI once and persist in <code>_ai_dblets</code> for <code>&lt;5ms</code> hydration forever.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="plate-frame">
+            <img src="assets/plates/03_two_plane_architecture.jpg" alt="Tessera Two-Plane Architecture" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Postgres &amp; Supabase Parity + AI Surface</span>
+          <h2>Everything Serious Production Apps Expect — In One Binary</h2>
+          <p>Engineered to combine PostgreSQL rigor, Supabase ergonomics, and self-assembling AI interfaces without external runtime dependencies.</p>
+        </div>
+        <div class="features-grid">
+          <article class="card">
+            <span class="feature-tag">AI &amp; VOICE</span>
+            <h3>Prompt &amp; Voice UI</h3>
+            <p>Type or speak commands (with Web Speech + local WAV fallback and spoken <code>"send"</code> triggers) to compile live sortable, filterable tables and validated forms.</p>
+          </article>
+          <article class="card">
+            <span class="feature-tag">PGWIRE &amp; REST</span>
+            <h3>Drop-In Drivers &amp; PostgREST</h3>
+            <p>Connect <code>psql</code>, <code>sqlx</code>, <code>psycopg3</code>, or Node <code>pg</code> over <code>--db-port 5433</code> with SCRAM-SHA-256 &amp; TLS, or use <code>/api/v1/data/*</code> + atomic <code>/api/v1/batch</code>.</p>
+          </article>
+          <article class="card">
+            <span class="feature-tag">ZERO-TRUST</span>
+            <h3>RLS, Masking &amp; Vault</h3>
+            <p>LogicalPlan RLS, 6-mode column masking immune to aliases/subqueries/<code>WHERE</code> probing, and fail-closed <code>vault://</code> encryption.</p>
+          </article>
+          <article class="card">
+            <span class="feature-tag">EVENT-DRIVEN</span>
+            <h3>Realtime SSE, Triggers &amp; Crons</h3>
+            <p>Post-commit SSE change streams with <code>Last-Event-ID</code> replay, SSRF-hardened HMAC webhooks, and zero-token UTC cron jobs.</p>
+          </article>
+          <article class="card">
+            <span class="feature-tag">PORTAL &amp; THEMES</span>
+            <h3>Theme Studio &amp; Public Pages</h3>
+            <p>6 instant CSS presets, Light/Dark toggle, per-user personal views, and rate-limited anonymous public forms &amp; reports on <code>/public/*</code>.</p>
+          </article>
+          <article class="card">
+            <span class="feature-tag">OPERATIONS</span>
+            <h3>Buckets, Migrations &amp; Probes</h3>
+            <p>256 KB deduplicated Object Storage Buckets, dry-run schema diffs, <code>security_invoker</code> Virtual Views, online <code>VACUUM</code>, and <code>/healthz</code> / <code>/readyz</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Visual Tour · 10 Plates</span>
+          <h2>Inspect the Architecture &amp; Product Slides</h2>
+          <p>Step through the 10-plate visual walkthrough covering every core subsystem of Tessera.</p>
+        </div>
+        <div class="gallery-stage">
+          <div class="plate-frame">
+            <img id="gallery-main-img" src="assets/plates/01_hero_living_database.jpg" alt="01 · Tessera: The Living Database">
+          </div>
+          <aside class="gallery-caption">
+            <span id="gallery-counter" class="feature-tag">1 / 10</span>
+            <h3 id="gallery-title">01 · Tessera: The Living Database</h3>
+            <p id="gallery-desc">One pure-Rust binary and one .tsr file. Flexible at the surface, hard at the core.</p>
+            <div class="gallery-controls">
+              <button id="gallery-prev" class="btn btn-sm" type="button">← Previous</button>
+              <button id="gallery-next" class="btn btn-primary btn-sm" type="button">Next →</button>
+            </div>
+          </aside>
+        </div>
+        <div class="thumb-strip" role="group" aria-label="Slide Thumbnails">
+          <button class="thumb-btn" type="button" data-slide-idx="0" aria-current="true"><img src="assets/plates/01_hero_living_database.jpg" alt="Plate 01" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="1"><img src="assets/plates/02_problem_markdown_vs_acid.jpg" alt="Plate 02" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="2"><img src="assets/plates/03_two_plane_architecture.jpg" alt="Plate 03" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="3"><img src="assets/plates/04_natural_language_and_voice.jpg" alt="Plate 04" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="4"><img src="assets/plates/05_rls_and_column_masking.jpg" alt="Plate 05" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="5"><img src="assets/plates/06_postgres_wire_and_rest.jpg" alt="Plate 06" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="6"><img src="assets/plates/07_realtime_crons_triggers.jpg" alt="Plate 07" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="7"><img src="assets/plates/08_theme_studio_and_public_portal.jpg" alt="Plate 08" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="8"><img src="assets/plates/09_storage_migrations_operations.jpg" alt="Plate 09" loading="lazy"></button>
+          <button class="thumb-btn" type="button" data-slide-idx="9"><img src="assets/plates/10_single_binary_cta.jpg" alt="Plate 10" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mascots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Meet the Mascots · The Two-Plane Ratels</span>
+          <h2>Armored at the Core. Agile at the Surface.</h2>
+          <p>Why ratels (honey badgers)? Fearless under pressure, self-reliant with zero external dependencies, and built to protect your data invariants while adapting on the surface.</p>
+        </div>
+        <div class="compare-grid">
+          <article class="card card-emerald">
+            <div class="plate-frame" style="margin-bottom: 1rem;">
+              <img src="assets/mascot-ratel.jpg" alt="Tessera Plane A Armored Ratel Mascot" loading="lazy">
+            </div>
+            <span class="feature-tag">PLANE A · HARD AT THE CORE</span>
+            <h3>The Armored Ratel</h3>
+            <p>Guards your <code>redb</code> ACID transactions, B-Tree indexes, <code>FOREIGN KEY</code> &amp; <code>CHECK</code> rules, and AST-level <code>LogicalPlan</code> RLS with zero-AI determinism.</p>
+          </article>
+          <article class="card">
+            <div class="plate-frame" style="margin-bottom: 1rem;">
+              <img src="assets/mascot-ratel-female.jpg" alt="Tessera Plane B Sleek Ratel Mascot" loading="lazy">
+            </div>
+            <span class="feature-tag">PLANE B · FLEXIBLE AT THE SURFACE</span>
+            <h3>The Adaptive Ratel</h3>
+            <p>Turns plain-English and voice prompts into <code>&lt;5ms</code> Theme Contract v1 views, personal workspaces, and branded public portals—without ever touching live rows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section" data-tab-group>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Run Anywhere</span>
+          <h2>Quickstart &amp; Deployment</h2>
+          <p>Start with the seeded finance demo, connect Postgres clients over <code>pgwire</code>, or deploy headless in a container.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Quickstart Modes">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab-target="qs-local">Cargo / Local Demo</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="qs-pgwire">Headless + pgwire</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="qs-ops">Migrations &amp; VACUUM</button>
+        </div>
+        <div data-tab-panel="qs-local">
+          <pre class="code-block"><code># Initialize and launch the seeded finance demo (vendors + invoices + roles + RLS)
+cargo run --release -- init demo.tsr --pack acme-billing --demo-seed
+cargo run --release -- serve demo.tsr --port 8090 --debug
+
+# Or install the single binary directly
+cargo install --path .
+tessera init app.tsr --pack acme-billing --demo-seed
+tessera serve app.tsr --port 8090</code></pre>
+        </div>
+        <div data-tab-panel="qs-pgwire" hidden>
+          <pre class="code-block"><code># Pure Plane A headless database daemon with dedicated pgwire port + TLS
+tessera serve app.tsr --headless --db-port 5433 --db-bind 0.0.0.0:5433 \
+  --tls-cert cert.pem --tls-key key.pem --db-allow-ips 10.0.0.0/8
+
+# Connect with standard PostgreSQL drivers
+psql "host=127.0.0.1 port=5433 user=app_service dbname=app sslmode=require"</code></pre>
+        </div>
+        <div data-tab-panel="qs-ops" hidden>
+          <pre class="code-block"><code># Preview or apply checksum-verified SQL migrations
+tessera migrate app.tsr --dir ./migrations --dry-run
+tessera migrate app.tsr --dir ./migrations --unlock
+
+# Online VACUUM compaction and SHA-256 verified hot backups
+tessera vacuum app.tsr
+tessera backup app.tsr --out ./backups --retain 7</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span><strong>Tessera</strong> (`tessera-db`) · Source-Available v1.0 · Free for Personal, Academic &amp; Non-Competing Dev</span>
+      <span>Commercial / Enterprise, Competitors &amp; Managed Hosting reserved for <strong>Tessera Cloud</strong></span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
