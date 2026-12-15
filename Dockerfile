@@ -5,7 +5,7 @@
 #   - 5433: Dedicated Headless PostgreSQL Wire Protocol (pgwire --db-port)
 
 FROM rust:alpine AS builder
-RUN apk add --no-cache musl-dev pkgconfig
+RUN apk add --no-cache build-base musl-dev pkgconfig
 ENV RUSTFLAGS="-C target-feature=+crt-static"
 WORKDIR /src
 
