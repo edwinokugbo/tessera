@@ -45,23 +45,19 @@ static-fire-release:
     - cargo test --release --test latency_gate -- --nocapture
 
 # -----------------------------------------------------------------------------
-# 3. Static Linux musl Binary Builds (x86_64 & aarch64) via Zig + cargo-zigbuild
+# 3. Static Linux musl Binary Builds (x86_64 & aarch64) via cargo-zigbuild image
 # -----------------------------------------------------------------------------
 .build-musl-template:
   stage: build
+  image: ghcr.io/rust-cross/cargo-zigbuild:latest
   needs: [static-fire-release]
   before_script:
-    - apt-get update && apt-get install -y --no-install-recommends curl xz-utils file
-    - curl -fsSL https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz | tar -xJ -C /usr/local
-    - export PATH="/usr/local/zig-linux-x86_64-0.13.0:$PATH"
     - rustup target add "$RUST_TARGET"
-    - command -v cargo-zigbuild || cargo install --locked cargo-zigbuild
   script:
-    - export PATH="/usr/local/zig-linux-x86_64-0.13.0:$PATH"
-    - cargo zigbuild --release --target "$RUST_TARGET"
+    - cargo zigbuild --release --target "$RUST_TARGET" --bin tessera
     - |
       if [ "$RUST_TARGET" = "x86_64-unknown-linux-musl" ]; then
-        file "target/${RUST_TARGET}/release/tessera"
+        file "target/${RUST_TARGET}/release/tessera" || true
         ldd "target/${RUST_TARGET}/release/tessera" || true
       fi
     - mkdir -p dist
