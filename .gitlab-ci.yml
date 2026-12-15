@@ -6,6 +6,14 @@ stages:
   - static-fire
   - build
 
+# GitLab Free tier has a 400 min/month shared-runner cap; GitHub Actions runs full CI + releases
+# for free on every push. Keep GitLab CI manual-only so mirror pushes never hit quota errors.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: always
+    - when: never
+
 variables:
   CARGO_HOME: "$CI_PROJECT_DIR/.cargo"
   CARGO_TERM_COLOR: "always"
